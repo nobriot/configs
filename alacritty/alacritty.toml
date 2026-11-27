@@ -22,13 +22,9 @@ save_to_clipboard = true
 [scrolling]
 multiplier = 5
 
-[env]
-TERM = "alacritty"
-EDITOR = "/usr/bin/hx"
-
 [[hints.enabled]]
 regex = "[^ ]+\\.rs:\\d+:\\d+"
-command = { program = "code", args = ["--goto"] }
+command = { program = "sh", args = ["-c", 'exec ${EDITOR:-hx} "$@"', "sh"] }  # opens path:line:col
 mouse = { enabled = true }
 binding = { key = "O", mods = "Control|Shift" }
 

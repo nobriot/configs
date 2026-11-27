@@ -43,3 +43,14 @@
 [help]
   autocorrect = 10
 
+[push]
+  # push a new branch without -u / upstream questions
+  autoSetupRemote = true
+
+[fetch]
+  prune = true
+
+[rerere]
+  # remember conflict resolutions and replay them
+  enabled = true
+

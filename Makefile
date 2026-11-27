@@ -4,7 +4,7 @@ help:
 	@grep -E '^[a-z.A-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 
 .PHONY: all
-all: helix nvim tmux zellij alacritty starship gitconfig zshrc ## Installs everything
+all: helix nvim tmux alacritty starship gitconfig zshrc ssh ## Installs everything
  
 .PHONY: helix
 helix: ## Installs Helix config
@@ -18,13 +18,14 @@ nvim: ## Installs nvim config
 tmux: ## Installs tmux config
 	cp -r ./tmux ~/.config/
 
-.PHONY: zellij
-zellij: ## Installs zellij config
-	cp -r ./zellij ~/.config/
-
 .PHONY: alacritty
 alacritty: ## Installs Alacritty config
 	cp -r ./alacritty ~/.config/
+
+.PHONY: ssh
+ssh: ## Installs ssh connection sharing (appends to ~/.ssh/config)
+	mkdir -p -m 700 ~/.ssh/sockets
+	grep -q ControlMaster ~/.ssh/config 2>/dev/null || cat ./ssh/control.conf >> ~/.ssh/config
 
 .PHONY: starship
 starship: ## Installs starship config

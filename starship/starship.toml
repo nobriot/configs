@@ -123,12 +123,6 @@ format = "[$symbol]($style)"
 style = "bold grey"
 disabled = true
 
-[custom.separator]
-when = true
-command = "x=0; while [ $x -lt $(tput cols) ]; do echo -n '─';let x=$x+1; done;"
-style = "red"
-format = "[$output]($style)"
-
 # Define custom colors
 [palettes.custom]
 custom_blue = '32'
