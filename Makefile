@@ -10,10 +10,6 @@ all: helix nvim tmux alacritty starship gitconfig zshrc ssh ## Installs everythi
 helix: ## Installs Helix config
 	cp -r ./helix ~/.config/
 
-.PHONY: nvim
-nvim: ## Installs nvim config
-	cp -r ./nvim ~/.config/
-
 .PHONY: tmux
 tmux: ## Installs tmux config
 	cp -r ./tmux ~/.config/
@@ -42,3 +38,8 @@ zshrc: ## Installs zshrc config
 .PHONY: ubuntu
 ubuntu: ## Installs ubuntu scripts
 	cp -r ./ubuntu/*.sh ~/.local/bin/
+
+.PHONY: rustfmt
+rustfmt: ## Installs global rustfmt config
+	mkdir -p ~/.config/rustfmt
+	cp ./rustfmt/rustfmt.toml ~/.config/rustfmt/rustfmt.toml

@@ -26,6 +26,8 @@ formatter = { command = "rustup", args = [
   "rustfmt",
   "--edition",
   "2024",
+  "--config-path",
+  "/home/nicolas/.config/rustfmt/",
 ] }
 auto-format = true
 indent = { tab-width = 2, unit = "  " }
