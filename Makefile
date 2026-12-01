@@ -14,6 +14,10 @@ helix: ## Installs Helix config
 tmux: ## Installs tmux config
 	cp -r ./tmux ~/.config/
 
+.PHONY: tmux-check
+tmux-check: ## Validates tmux config in an isolated throwaway server
+	tmux -L cfgcheck -f ./tmux/tmux.conf new-session -d \; kill-server
+
 .PHONY: alacritty
 alacritty: ## Installs Alacritty config
 	cp -r ./alacritty ~/.config/
